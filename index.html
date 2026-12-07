@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kickoff de deal</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Kickoff de deal · 30e">
+<meta property="og:description" content="Poucos minutos. Preencha só o que souber.">
+<meta property="og:image" content="https://m-a-e-strategic-finance.github.io/kickoff/thumb.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://m-a-e-strategic-finance.github.io/kickoff/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Formulário de kickoff de deals da área Venues e M&A: o gestor descreve o deal em sete etapas curtas (o deal, venue e eventos, receitas, custos, prazos e obra, estrutura, entrega) e envia. Cada receita marcada abre um cartão compacto com valores por cenário e shares; custos pedem o total e, se souber, os itens. A equipe vê as respostas recebidas numa lista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ferramenta de trabalho, calma, para diretor preencher em poucos minutos.
+   IDEA: a ficha de kickoff do deal, como um term sheet preenchido por etapas.
+   PICTURE: o próprio formulário, uma etapa por vez, cartões compactos por receita.
+   COLOUR and TYPE: as cores da Central (grafite e dourado), Manrope.
+   LAYOUT: uma coluna de 860px, trilho de etapas no topo, ações fixas no rodapé da etapa. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f0,#0a0a09);--card:light-dark(#ffffff,#121211);--card2:light-dark(#f1efe6,#1a1a18);--ink:light-dark(#1b1b18,#f2f1ec);--soft:light-dark(#55554d,#c9c9c2);--muted:light-dark(#77776e,#8e8e86);--line:light-dark(#e2dfd3,#26261f);--line2:light-dark(#cfcbbb,#3a3a34);--gold:light-dark(#7d7344,#bdb27a);--goldbg:light-dark(#efe9cf,#2a2718);--gold-strong:light-dark(#948a54,#948a54);--crit:light-dark(#b2463b,#d96a5f);--ok:light-dark(#3f7a3b,#6fae6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 60px}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.08;margin:0 0 4px;font-weight:700;text-wrap:balance}
+h2{font-size:21px;margin:0 0 4px;font-weight:700}
+.sub{color:var(--soft);margin:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.rail{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:14px;scrollbar-width:thin}
+.rail button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.rail button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rail button.done{border-color:var(--gold);color:var(--gold)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px)}
+.q{margin:18px 0 0}.q:first-of-type{margin-top:14px}
+.lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}.lab .req{color:var(--crit)}
+.hint{color:var(--muted);font-size:13px;margin:-3px 0 7px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;min-height:44px}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--gold-strong);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:42px}
+.chip.on{background:var(--goldbg);border-color:var(--gold);color:var(--gold);font-weight:600}
+.chip.on::before{content:"✓ "}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.box h3{margin:0 0 10px;font-size:16px;font-weight:700}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end}
+.mini{font-size:12.5px;color:var(--muted);display:block;margin-bottom:3px}
+.mbw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mbwhead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;color:var(--muted);margin-bottom:3px}
+table.t{width:100%;border-collapse:collapse}table.t th{font-size:12.5px;color:var(--muted);font-weight:500;text-align:left;padding:0 6px 4px 0}table.t td{padding:3px 6px 3px 0}table.t td:first-child{font-size:14px;white-space:nowrap;padding-right:10px}
+.err{color:var(--crit);font-size:13px;margin-top:6px}
+.acts{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border-radius:10px;padding:11px 20px;min-height:44px;cursor:pointer;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.btn.pri{background:var(--gold-strong);border-color:var(--gold-strong);color:#fff}
+.btn.lnk{border:0;background:none;color:var(--gold);padding:6px 0;min-height:0;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.rev{margin-top:8px}.rev section{border-top:1px solid var(--line);padding:12px 0}.rev h3{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between}
+.rev li{font-size:14px;color:var(--soft);margin:2px 0}.rev ul{margin:0;padding-left:18px}
+.list .row{border-top:1px solid var(--line);padding:12px 0}.list .row:first-child{border-top:0}
+.row .meta{font-size:13px;color:var(--muted)}.tag{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:2px 8px;margin-left:6px}
+.tag.novo{border-color:var(--gold);color:var(--gold)}
+::placeholder{color:var(--muted);opacity:.55}
+.recrow{display:grid;gap:10px;align-items:end;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:640px){.recrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.recrow>:first-child{grid-column:1/-1}}
+@media(max-width:600px){.mbw input{padding:8px 6px}.acts .btn{flex:1}table.t td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:no-preference){.panel{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Kickoff de deal</h1><p class="sub">Leva poucos minutos. Preencha só o que souber; o M&A completa o resto.</p></div>
+    <button class="btn lnk" id="verResp" hidden>Respostas recebidas</button>
+  </div>
+  <nav class="rail" id="rail" aria-label="Etapas"></nav>
+  <main class="panel" id="panel"><p class="sub">Carregando…</p></main>
+</div>
+<script>
+{
+const DRAFT='kickoff-rascunho-v1';
+const STEPS=['O deal','Venue e eventos','Receitas','Custos','Prazos e obra','Estrutura','Entrega','Revisar e enviar'];
+const BUSCA=['Gestão de agenda','Parceria comercial','Exclusividade + infraestrutura','Reforma e operação','Aquisição e/ou construção','Outro'];
+const CRIT=['Estratégico, mesmo com retorno menor','Financeiro: VPL positivo e TIR acima do custo de capital','Os dois'];
+const MODELO=['Aquisição','JV','Gestão de agenda','Operação','A definir','Outro'];
+const EVT=[['shows','Shows e música'],['corp','Eventos corporativos'],['futebol','Futebol'],['outros','Outros esportes ou eventos']];
+const REC=[
+ {k:'ab',n:'A&B',m:'Per capita (R$)',ph:['50','45','35']},
+ {k:'hosp',n:'Hospitalidade'},
+ {k:'merch',n:'Merchandising',m:'Per capita (R$) ou % das vendas',ph:['12','10','8']},
+ {k:'patro',n:'Patrocínio / naming',m:'R$ MM por ano',ph:['8','6','4'],x:['prazo','Prazo do contrato (anos)','10']},
+ {k:'loc',n:'Locação do espaço',m:'Locações por ano',ph:['12','10','6'],x:['diaria','Diária (R$ mil)','300']},
+ {k:'fee',n:'Facility fee',m:'R$ por ingresso',ph:['5','4','3'],x:['quem','Quem paga a quem','Promotor ao venue','t']},
+ {k:'estac',n:'Estacionamento',m:'Ticket médio (R$)',ph:['60','50','40'],x:['vagas','Vagas','1.500']},
+ {k:'outra',n:'Outra',m:'Valor (R$ mil por ano)',ph:['','',''],x:['qual','Qual receita','Tours, mídia…','t']}];
+const HOSP=[['camarote','Camarote'],['season','Season / lounge'],['vip','Área VIP por evento'],['outro','Outro']];
+const COST=[
+ {k:'fixo',n:'Custo fixo',u:'R$ mil por mês',ph:'400',it:['Manutenção','Utilities','Segurança','Limpeza','Seguros e IPTU','Outros']},
+ {k:'var',n:'Custo variável por evento',u:'R$ mil por evento',ph:'120',it:['Quadro móvel','Limpeza','Segurança / brigada','Ambulância e bombeiros','Outros']},
+ {k:'sga',n:'SG&A',u:'R$ mil por mês',ph:'270',it:['Pessoal','Escritório / aluguel','Sistemas','Jurídico e contábil','Outros']}];
+const SNO=['Sim','Não','A definir'];
+const ENTREGA=['Modelo financeiro','Teaser atualizado','Leitura crítica do modelo do vendedor','Q&A externo','Recomendação de formato','Outro'];
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let S={},step=0,view='form',errs={},db=null,user=null,canAdmin=false,sending=false;
+try{S=JSON.parse(localStorage.getItem(DRAFT)||'{}')||{}}catch(e){S={}}
+const get=p=>p.split('.').reduce((o,k)=>o==null?undefined:o[k],S);
+function put(p,v){const ks=p.split('.');let o=S;ks.slice(0,-1).forEach(k=>{if(typeof o[k]!=='object'||o[k]===null)o[k]={};o=o[k]});o[ks.at(-1)]=v;save()}
+let tSave;function save(){clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setItem(DRAFT,JSON.stringify(S))}catch(e){}},300)}
+const arr=p=>Array.isArray(get(p))?get(p):[];
+const has=(p,v)=>arr(p).includes(v);
+const num=v=>{if(v==null||String(v).trim()==='')return null;let s=String(v).trim().replace(/\s|R\$|%/g,'');if(/,\d{1,2}$/.test(s)||s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=Number(s);return isFinite(n)?n:NaN};
+
+/* blocos */
+const req=r=>r?' <span class="req" aria-hidden="true">*</span>':'';
+const Q=(lab,inner,o={})=>`<div class="q"><span class="lab">${lab}${req(o.r)}</span>${o.h?`<p class="hint">${o.h}</p>`:''}${inner}${errs[o.e||'']?`<p class="err">${errs[o.e]}</p>`:''}</div>`;
+const txt=(p,ph='',o={})=>`<input type="text" data-k="${p}" value="${esc(get(p))}" placeholder="${esc(ph)}"${o.n?' inputmode="decimal"':''} aria-label="${esc(o.a||ph)}">`;
+const area=(p,ph='',rows=2)=>`<textarea data-k="${p}" rows="${rows}" placeholder="${esc(ph)}" aria-label="${esc(ph)}">${esc(get(p))}</textarea>`;
+const chips=(p,opts,multi=true)=>`<div class="chips" role="group">${opts.map(o=>{const on=multi?has(p,o):get(p)===o;return `<button type="button" class="chip${on?' on':''}" data-c="${p}" data-v="${esc(o)}" data-m="${multi?1:0}" aria-pressed="${on}">${esc(o)}</button>`}).join('')}</div>`;
+const mini=(lab,inner)=>`<label><span class="mini">${lab}</span>${inner}</label>`;
+const mbw=(p,ph)=>`<div class="mbwhead"><span>Management</span><span>Base</span><span>Worst</span></div><div class="mbw">${['m','b','w'].map((c,i)=>txt(p+'.'+c,ph[i]||'',{n:1,a:['Management','Base','Worst'][i]})).join('')}</div>`;
+const shares=p=>`${mini('Share 30e (%)',txt(p+'.share30e','60',{n:1,a:'Share 30e'}))}${mini('Share parceiro (%)',txt(p+'.shareParceiro','40',{n:1,a:'Share parceiro'}))}`;
+
+function sDeal(){return `<h2>O deal</h2><p class="sub">O básico para abrir o deal no lugar certo.</p>`+
+ Q('Nome do deal',txt('deal','Nome do venue ou da empresa'),{r:1,e:'deal'})+
+ Q('É um venue ou uma empresa (M&A)?',chips('categoria',['Venue','M&A'],false),{r:1,e:'categoria'})+
+ Q('O que a 30e busca?',chips('busca',BUSCA)+(has('busca','Outro')?`<div style="margin-top:8px">${txt('buscaOutro','Qual outro objetivo?')}</div>`:''),{r:1,e:'busca'})+
+ Q('Critério de decisão',chips('criterio',CRIT,false),{r:1,e:'criterio'})+
+ Q('Modelo de negócio',chips('modelo',MODELO,false)+(get('modelo')==='Outro'?`<div style="margin-top:8px">${txt('modeloOutro','Qual outro modelo?')}</div>`:''),{r:1,e:'modelo'})+
+ Q('Foco ou ponto específico',area('foco','Ex.: garantir datas, tirar o ativo de um concorrente. Uma linha basta.'))}
+
+function sVenue(){return `<h2>Venue e eventos</h2><p class="sub">Capacidade e agenda em regime. A ocupação vem dos shows.</p>`+
+ `<div class="grid" style="margin-top:14px">${mini('Capacidade (pessoas)',txt('capacidade','10.000',{n:1,a:'Capacidade'}))}${mini('Algum venue parecido como referência?',txt('referencia','Nome de um venue parecido',{a:'Venue de referência'}))}</div>`+
+ Q('Que eventos o venue recebe?',chips('eventos',EVT.map(e=>e[1])),{h:'Cada tipo marcado pede o número por ano em cada cenário.'})+
+ EVT.filter(e=>has('eventos',e[1])).map(([k,n])=>`<div class="box"><h3>${n} · nº por ano</h3>${k==='outros'?`<div style="margin-bottom:8px">${txt('evt.outros.qual','Quais? Ex.: vôlei, feiras')}</div>`:''}${mbw('evt.'+k,['40','30','20'])}</div>`).join('')}
+
+function recBox(r){const p='rec.'+r.k;
+ if(r.k==='hosp')return `<div class="box"><h3>Hospitalidade</h3><table class="t"><thead><tr><th>Produto</th><th>Unidades</th><th>Lugares</th><th>Preço médio (R$)</th></tr></thead><tbody>${HOSP.map(([k,n])=>`<tr><td>${k==='outro'?txt(p+'.prod.outro.nome','Outro produto'):n}</td><td>${txt(p+'.prod.'+k+'.unid',k==='camarote'?'20':'',{n:1,a:n+' unidades'})}</td><td>${txt(p+'.prod.'+k+'.lug',k==='camarote'?'15':'',{n:1,a:n+' lugares'})}</td><td>${txt(p+'.prod.'+k+'.preco',k==='camarote'?'1.200':'',{n:1,a:n+' preço'})}</td></tr>`).join('')}</tbody></table><p class="note" style="margin:4px 0 10px">Preencha só os produtos que existem. Preço por lugar por evento, ou da temporada no season.</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${shares(p)}</div><div style="margin-top:10px">${area(p+'.pontos','Pontos e premissas (opcional)')}</div></div>`;
+ return `<div class="box"><h3>${esc(r.n)}</h3>${r.x?`<div style="margin-bottom:10px">${mini(r.x[1],txt(p+'.'+r.x[0],r.x[2],{n:r.x[3]!=='t',a:r.x[1]}))}</div>`:''}<div class="recrow"><div><span class="mini">${esc(r.m)}</span>${mbw(p,r.ph)}</div>${shares(p)}</div><div style="margin-top:10px">${area(p+'.pontos','Pontos e premissas (opcional)')}</div></div>`}
+function sRec(){return `<h2>Receitas</h2><p class="sub">Marque as linhas do deal. Cada uma abre um cartão; valores por cenário, em ano típico de operação.</p>`+
+ Q('Quais receitas entram?',chips('receitas',REC.map(r=>r.n)))+REC.filter(r=>has('receitas',r.n)).map(recBox).join('')}
+
+function sCost(){return `<h2>Custos</h2><p class="sub">Informe o total. Se souber, marque em que ele se divide.</p>`+COST.map(c=>{const p='custo.'+c.k;const its=c.it.filter(i=>has(p+'.itens',i));
+ return `<div class="box"><h3>${c.n}</h3><div class="grid">${mini('Total ('+c.u+')',txt(p+'.total',c.ph,{n:1,a:c.n+' total'}))}${c.k==='sga'?mini('Pessoas no projeto',txt(p+'.pessoas','9',{n:1,a:'Pessoas'})):''}</div><p class="mini" style="margin:12px 0 6px">Alocado em quê? (marque só se souber)</p>${chips(p+'.itens',c.it)}${its.length?`<div class="grid" style="margin-top:10px">${its.map(i=>i==='Outros'?mini('Outros: quais',txt(p+'.v.outros_txt','Ex.: marketing',{a:'Outros quais'}))+mini('Outros ('+c.u+')',txt(p+'.v.outros','',{n:1,a:'Outros valor'})):mini(i+' ('+c.u+')',txt(p+'.v.'+slug(i),'',{n:1,a:i}))).join('')}</div>`:''}</div>`}).join('')+
+ Q('Outros custos relevantes',area('custo.outros','Comissões, custos que a contraparte absorve… Deixe em branco se não sabe.'))}
+
+function sim(p,lab,inner,o={}){return Q(lab,chips(p,SNO,false)+(get(p)==='Sim'?`<div class="box">${inner}</div>`:''),o)}
+function sPrazo(){return `<h2>Prazos e obra</h2><p class="sub">Datas aproximadas bastam.</p>`+
+ `<div class="grid" style="margin-top:14px">${mini('Início da operação (mês/ano)',txt('prazo.inicio','03/2027',{a:'Início da operação'}))}${mini('Período operacional (anos)',txt('prazo.anos','20',{n:1,a:'Período operacional'}))}${mini('Aquisição / assinatura (mês/ano)',txt('prazo.aquisicao','',{a:'Aquisição'}))}</div>`+
+ sim('prazo.preop','Há período pré-operacional?',`<div class="grid">${mini('Duração (meses)',txt('prazo.preopMeses','12',{n:1,a:'Duração'}))}${mini('Custo mensal (R$ mil)',txt('prazo.preopCusto','',{n:1,a:'Custo mensal'}))}</div>`,{h:'Obra, reforma ou licenças antes de abrir.'})+
+ sim('prazo.obra','Há obra ou CAPEX?',`<div class="grid">${mini('CAPEX total (R$ MM)',txt('prazo.capex','50',{n:1,a:'CAPEX'}))}${mini('Tempo de obra (meses)',txt('prazo.obraMeses','18',{n:1,a:'Tempo de obra'}))}</div><div style="margin-top:10px">${area('prazo.capexQuem','Cronograma e quem paga. Ex.: 40% no ano 0, 60% no ano 1; 30e paga 100%.')}</div>`)+
+ Q('Investimento inicial ou preço de aquisição (R$ MM)',txt('prazo.investimento','Valor ou faixa; "não sei" vale',{a:'Investimento inicial'}))+
+ Q('Observações de prazo',area('prazo.obs','Ex.: término da obra, renovação do contrato.'))}
+
+function sEstr(){return `<h2>Estrutura e contraparte</h2><p class="sub">Como o dinheiro entra e sai além da operação.</p>`+
+ sim('estr.divida','Pretendemos usar dívida?',area('estr.dividaTxt','Quanto (R$ MM) e de que tipo: bancária, debêntures…'),{r:1,e:'divida'})+
+ sim('estr.repasse','Há repasse para a contraparte?',area('estr.repasseTxt','Ex.: 10% da receita líquida ao clube; R$ 50 mil por mês ao Estado.'))+
+ sim('estr.outorga','Há outorga?',area('estr.outorgaTxt','Valor (R$ MM), fixa ou variável, à vista ou parcelada, quando.'))+
+ sim('estr.minimo','Há mínimo garantido para a contraparte?',area('estr.minimoTxt','R$ por ano ou por evento; contra qual receita é abatido.'))+
+ Q('Quem é a contraparte?',txt('estr.contraparte','Clube, governo, dono do ativo…'))+
+ Q('O que já foi sinalizado ou proposto?',area('estr.sinalizado','Interesse, formato ou preço. Se nada, deixe em branco.'))}
+
+function sEnt(){return `<h2>Entrega</h2><p class="sub">O que você espera do M&A primeiro.</p>`+
+ Q('Primeira entrega',chips('entrega',ENTREGA)+(has('entrega','Outro')?`<div style="margin-top:8px">${txt('entregaOutro','Qual outra entrega?')}</div>`:''),{r:1,e:'entrega'})+
+ Q('Algo mais que ajude a modelar?',area('extra','Um risco, uma premissa, um contato, um número que você sabe.',3))+
+ `<div class="grid" style="margin-top:18px">${mini('Seu nome <span class="req">*</span>',txt('nome','Nome e sobrenome',{a:'Seu nome'}))}${mini('Telefone ou e-mail (opcional)',txt('email','Para o M&A tirar dúvidas',{a:'Contato'}))}</div>${errs.quem?`<p class="err">${errs.quem}</p>`:''}`+
+ `<p class="note">Tem documentos do deal (teaser, modelo, material da contraparte)? Mande pelo WhatsApp ou por e-mail junto com as respostas.</p>`}
+
+/* resumo legível: usado na revisão e na lista de respostas */
+function resumo(d){const g=p=>p.split('.').reduce((o,k)=>o==null?undefined:o[k],d),L=[],sec=(t,i,ls)=>{ls=ls.filter(Boolean);if(ls.length)L.push([t,i,ls])},v=x=>x==null||x===''?null:x,
+ m=p=>{const o=g(p)||{};const a=['m','b','w'].map(c=>v(o[c])??'–');return a.every(x=>x==='–')?null:a.join(' / ')};
+ sec('Quem respondeu',6,[v(d.nome)&&d.nome+(v(d.email)?' · '+d.email:'')]);
+ sec('O deal',0,[v(d.deal)&&'Deal: '+d.deal,v(d.categoria)&&'Categoria: '+d.categoria,(d.existe||[]).length&&'Já existe: '+d.existe.join(', '),(d.busca||[]).length&&'Busca: '+d.busca.join(', ')+(v(d.buscaOutro)?' ('+d.buscaOutro+')':''),v(d.criterio)&&'Critério: '+d.criterio,v(d.modelo)&&'Modelo: '+d.modelo+(v(d.modeloOutro)?' ('+d.modeloOutro+')':''),v(d.foco)&&'Foco: '+d.foco]);
+ sec('Venue e eventos',1,[v(d.referencia)&&'Referência: '+d.referencia+(v(d.referenciaOutro)?' ('+d.referenciaOutro+')':''),v(d.capacidade)&&'Capacidade: '+d.capacidade,...EVT.filter(e=>(d.eventos||[]).includes(e[1])).map(([k,n])=>n+' por ano (M/B/W): '+(m('evt.'+k)||'–')+(k==='outros'&&v(g('evt.outros.qual'))?' · '+g('evt.outros.qual'):''))]);
+ sec('Receitas',2,REC.filter(r=>(d.receitas||[]).includes(r.n)).map(r=>{const p='rec.'+r.k,o=g(p)||{},sh=(v(o.share30e)||v(o.shareParceiro))?` · share 30e ${v(o.share30e)?o.share30e+'%':'–'} / parceiro ${v(o.shareParceiro)?o.shareParceiro+'%':'–'}`:'';
+  if(r.k==='hosp'){const ps=HOSP.map(([k,n])=>{const q=(o.prod||{})[k]||{};return (v(q.unid)||v(q.lug)||v(q.preco))?`${k==='outro'?(q.nome||'Outro'):n} ${q.unid||'–'} un. × ${q.lug||'–'} lug. × R$ ${q.preco||'–'}`:null}).filter(Boolean);return 'Hospitalidade: '+(ps.join('; ')||'sem produtos')+sh+(v(o.pontos)?' · '+o.pontos:'')}
+  return r.n+': '+(r.x&&v(o[r.x[0]])?r.x[1]+' '+o[r.x[0]]+' · ':'')+r.m+' '+(m(p)||'–')+sh+(v(o.pontos)?' · '+o.pontos:'')}));
+ sec('Custos',3,[...COST.map(c=>{const o=g('custo.'+c.k)||{},it=(o.itens||[]).map(i=>i==='Outros'?`outros${o.v&&o.v.outros_txt?' ('+o.v.outros_txt+')':''} ${(o.v||{}).outros||'–'}`:`${i.toLowerCase()} ${(o.v||{})[slug(i)]||'–'}`);return (v(o.total)||it.length||v(o.pessoas))?`${c.n} (${c.u}): ${o.total||'–'}${c.k==='sga'&&v(o.pessoas)?' · '+o.pessoas+' pessoas':''}${it.length?' · '+it.join(', '):''}`:null}),v(g('custo.outros'))&&'Outros custos: '+g('custo.outros')]);
+ const pr=d.prazo||{};sec('Prazos e obra',4,[v(pr.inicio)&&'Início da operação: '+pr.inicio,v(pr.anos)&&'Período operacional: '+pr.anos+' anos',v(pr.aquisicao)&&'Aquisição: '+pr.aquisicao,v(pr.preop)&&'Pré-operacional: '+pr.preop+(pr.preop==='Sim'?` · ${pr.preopMeses||'–'} meses · R$ ${pr.preopCusto||'–'} mil/mês`:''),v(pr.obra)&&'Obra/CAPEX: '+pr.obra+(pr.obra==='Sim'?` · R$ ${pr.capex||'–'} MM · ${pr.obraMeses||'–'} meses${v(pr.capexQuem)?' · '+pr.capexQuem:''}`:''),v(pr.investimento)&&'Investimento inicial: '+pr.investimento,v(pr.obs)&&'Obs.: '+pr.obs]);
+ const e=d.estr||{},yn=(k,n)=>v(e[k])&&n+': '+e[k]+(e[k]==='Sim'&&v(e[k+'Txt'])?' · '+e[k+'Txt']:'');sec('Estrutura e contraparte',5,[yn('divida','Dívida'),yn('repasse','Repasse'),yn('outorga','Outorga'),yn('minimo','Mínimo garantido'),v(e.contraparte)&&'Contraparte: '+e.contraparte,v(e.sinalizado)&&'Sinalizado: '+e.sinalizado]);
+ sec('Entrega',6,[(d.entrega||[]).length&&'Primeira entrega: '+d.entrega.join(', ')+(v(d.entregaOutro)?' ('+d.entregaOutro+')':''),v(d.extra)&&'Mais: '+d.extra]);
+ return L}
+const resumoHtml=(d,edit)=>resumo(d).map(([t,i,ls])=>`<section><h3>${esc(t)}${edit?`<button class="btn lnk" data-go="${i}">Editar</button>`:''}</h3><ul>${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></section>`).join('');
+
+function sRev(){return `<h2>Revisar e enviar</h2><p class="sub">Confira. Ao enviar, suas respostas viram uma mensagem pronta para mandar pelo WhatsApp ao M&A.</p><div class="rev">${resumoHtml(S,true)||'<p class="sub">Nada preenchido ainda.</p>'}</div>${errs.envio?`<p class="err">${esc(errs.envio)}</p>`:''}`}
+
+const RENDER=[sDeal,sVenue,sRec,sCost,sPrazo,sEstr,sEnt,sRev];
+function valida(i){errs={};const bad=(k,m)=>errs[k]=m;
+ if(i===0){if(!String(get('deal')||'').trim())bad('deal','Escreva o nome do deal.');if(!get('categoria'))bad('categoria','Escolha Venue ou M&A.');if(!arr('busca').length)bad('busca','Marque ao menos uma opção.');if(!get('criterio'))bad('criterio','Escolha um critério.');if(!get('modelo'))bad('modelo','Escolha o modelo de negócio.')}
+ if(i===5&&!get('estr.divida'))bad('divida','Responda Sim, Não ou A definir.');
+ if(i===6){if(!arr('entrega').length)bad('entrega','Marque ao menos uma entrega.');if(!String(get('nome')||'').trim())bad('quem','Escreva seu nome.')}
+ const nk=[...document.querySelectorAll('#panel input[inputmode=decimal]')].filter(x=>x.value.trim()&&isNaN(num(x.value)));
+ nk.forEach(x=>x.style.borderColor='var(--crit)');if(nk.length)bad('_num','Há campos de número com texto. Use só números, como 1.200 ou 12,5.');
+ return !Object.keys(errs).length}
+const firstBad=()=>{for(let i=0;i<7;i++){const keep=step;step=i;const ok=valida(i)||Object.keys(errs).every(k=>k==='_num');step=keep;if(!ok)return i}return -1};
+
+function render(){const y=window.scrollY;paint();window.scrollTo(0,y)}
+function paint(){const R=document.getElementById('rail'),P=document.getElementById('panel');
+ if(view==='lista'){R.innerHTML='';renderLista();return}
+ R.innerHTML=STEPS.map((s,i)=>`<button type="button" data-go="${i}" class="${i===step?'on':i<step?'done':''}" aria-current="${i===step?'step':'false'}">${esc(s)}</button>`).join('');
+ P.innerHTML=RENDER[step]()+(errs._num?`<p class="err">${errs._num}</p>`:'')+`<div class="acts"><button class="btn" data-nav="-1"${step===0?' style="visibility:hidden"':''}>Voltar</button>${step<7?`<button class="btn pri" data-nav="1">Próximo</button>`:`<button class="btn pri" id="enviar"${sending?' disabled':''}>${sending?'Enviando…':'Enviar kickoff'}</button>`}</div>`;
+ const on=R.querySelector('.on');if(on)R.scrollLeft=Math.max(0,on.offsetLeft-16)}
+function go(i){if(i>step&&!valida(step)){render();return}errs={};step=Math.max(0,Math.min(7,i));paint();window.scrollTo({top:0})}
+
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;put(k,e.target.value);e.target.style.borderColor='';if(e.target.tagName==='SELECT')render()});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.c){const p=b.dataset.c,v=b.dataset.v;if(b.dataset.m==='1'){const a=arr(p).slice();const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);put(p,a)}else put(p,get(p)===v?'':v);render();return}
+ if(b.dataset.nav){go(step+Number(b.dataset.nav));return}
+ if(b.dataset.go){view='form';go(Number(b.dataset.go));return}
+ if(b.id==='enviar'){enviar();return}
+ if(b.id==='copiar'){copiar();return}
+ if(b.id==='verResp'){view=view==='lista'?'form':'lista';b.textContent=view==='lista'?'Voltar ao formulário':'Respostas recebidas';render();return}
+ if(b.dataset.lido){marcarLido(b.dataset.lido);return}
+ if(b.id==='novo'){S={};try{localStorage.removeItem(DRAFT)}catch(x){}step=0;errs={};render()}});
+
+function mensagem(d){return ['*Kickoff de deal — '+(d.deal||'')+'*',...resumo(d).map(([t,,ls])=>'\n*'+t+'*\n'+ls.map(l=>'• '+l).join('\n'))].join('\n')}
+async function gravar(){if(!db||!user)return false;
+ try{const uid=await user.id();if(!uid)return false;const me=await user.me();const agora=new Date().toISOString();
+  const doc={...JSON.parse(JSON.stringify(S)),schema:1,status:'novo',enviado_em:agora,autor_id:uid,autor_email:(me&&me.email)||S.email||''};
+  await db.doc('respostas/'+uid).set({atualizado_em:agora,autor_email:doc.autor_email});
+  await db.collection('respostas/'+uid+'/envios').add(doc);return true}catch(x){return false}}
+async function enviar(){const bad=firstBad();if(bad>=0){go(bad);valida(bad);render();return}
+ sending=true;render();const ok=await gravar();sending=false;
+ const msg=mensagem(S),wa='https://wa.me/?text='+encodeURIComponent(msg);
+ document.getElementById('rail').innerHTML='';
+ document.getElementById('panel').innerHTML=`<h2>${ok?'Recebido, obrigado':'Falta um passo: mande pelo WhatsApp'}</h2><p class="sub">${ok?'Suas respostas ficaram gravadas para o M&A. Se quiser, mande também pelo WhatsApp.':'Toque no botão: o WhatsApp abre com a mensagem pronta. Escolha o contato de quem te mandou o link e envie.'}</p>
+ <div class="acts" style="justify-content:flex-start"><a class="btn pri" href="${esc(wa)}" target="_blank" rel="noopener" style="text-decoration:none">Enviar pelo WhatsApp</a><button class="btn" id="copiar">Copiar respostas</button></div>
+ <p class="note" id="copiado" aria-live="polite"></p><textarea id="msg" readonly rows="8" style="margin-top:10px;font-size:14px">${esc(msg)}</textarea>
+ <div class="acts"><button class="btn lnk" data-go="7">Voltar e corrigir</button><button class="btn" id="novo">Novo kickoff</button></div>`;
+ window.scrollTo({top:0})}
+async function copiar(){const t=document.getElementById('msg'),o=document.getElementById('copiado');try{await navigator.clipboard.writeText(t.value);o.textContent='Copiado. Cole no WhatsApp ou no e-mail.'}catch(x){t.select();o.textContent='Selecionei o texto: copie com Ctrl+C ou segurando o dedo.'}}
+
+let LISTA=null,listaErr='';
+async function carregaLista(){if(!db)return;try{const us=await db.collection('respostas').get();const out=[];for(const u of us.docs){const es=await db.collection('respostas/'+u.id+'/envios').orderBy('enviado_em','desc').get();es.docs.forEach(d=>out.push({ref:'respostas/'+u.id+'/envios/'+d.id,...d.data()}))}out.sort((a,b)=>String(b.enviado_em).localeCompare(String(a.enviado_em)));LISTA=out;listaErr=''}catch(x){listaErr='Não foi possível ler as respostas agora.'}
+ const vb=document.getElementById('verResp');vb.hidden=false;if(view==='lista')render()}
+function renderLista(){const P=document.getElementById('panel');
+ if(!LISTA){P.innerHTML=`<h2>Respostas recebidas</h2><p class="sub">${listaErr||'Carregando…'}</p>`;return}
+ P.innerHTML=`<h2>Respostas recebidas</h2><p class="sub">${LISTA.length} kickoff${LISTA.length===1?'':'s'}. Só você e quem edita a página veem esta lista.</p><div class="list" style="margin-top:12px">${LISTA.map((r,i)=>`<div class="row"><details><summary><b>${esc(r.deal||'Sem nome')}</b><span class="tag ${r.status==='novo'?'novo':''}">${r.status==='novo'?'novo':'lido'}</span><div class="meta">${esc(r.categoria||'')} · ${esc(r.autor_email||'')} · ${esc(r.enviado_em?new Date(r.enviado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'')}</div></summary><div class="rev">${resumoHtml(r,false)}</div>${r.status==='novo'?`<button class="btn" data-lido="${i}">Marcar como lido</button>`:''}</details></div>`).join('')||'<p class="sub">Nenhuma resposta ainda.</p>'}</div>`}
+async function marcarLido(i){const r=LISTA[i];if(!r)return;try{await db.doc(r.ref).update({status:'lido'});r.status='lido'}catch(x){listaErr='Não foi possível marcar.'}renderLista()}
+
+render();
+(async()=>{try{db=await claude.use('db');user=await claude.use('user');canAdmin=!!(user&&await user.canEdit());if(canAdmin)carregaLista()}catch(x){}})();
+}
+</script>
+</body>
+</html>
