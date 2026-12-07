@@ -81,6 +81,7 @@ table.t{width:100%;border-collapse:collapse}table.t th{font-size:12.5px;color:va
 <script>
 {
 const DRAFT='kickoff-rascunho-v1';
+const RECEPTOR='https://script.google.com/macros/s/AKfycbwv_IKYFhLRXfbWsUpilhXM5N6Ged1OGoUlRiAjGsGm8QCMij9JFokGLq6Ac26p56Ny/exec'; // endereço do receptor (planilha); o monta_site.py preenche na versão pública
 const STEPS=['O deal','Venue e eventos','Receitas','Custos','Obra','Estrutura','Entrega','Revisar e enviar'];
 const BUSCA=['Gestão de agenda','Parceria comercial','Exclusividade + infraestrutura','Reforma e operação','Aquisição e/ou construção','Outro'];
 const CRIT=['Estratégico, mesmo com retorno menor','Financeiro: VPL positivo e TIR acima do custo de capital','Os dois'];
@@ -184,7 +185,7 @@ function resumo(d){const g=p=>p.split('.').reduce((o,k)=>o==null?undefined:o[k],
  return L}
 const resumoHtml=(d,edit)=>resumo(d).map(([t,i,ls])=>`<section><h3>${esc(t)}${edit?`<button class="btn lnk" data-go="${i}">Editar</button>`:''}</h3><ul>${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></section>`).join('');
 
-function sRev(){return `<h2>Revisar e enviar</h2><p class="sub">Confira. Ao enviar, suas respostas viram uma mensagem pronta para mandar pelo WhatsApp ao M&A/Strategic Finance.</p><div class="rev">${resumoHtml(S,true)||'<p class="sub">Nada preenchido ainda.</p>'}</div>${errs.envio?`<p class="err">${esc(errs.envio)}</p>`:''}`}
+function sRev(){return `<h2>Revisar e enviar</h2><p class="sub">${RECEPTOR?'Confira. Ao enviar, suas respostas chegam direto ao M&A/Strategic Finance.':'Confira. Ao enviar, suas respostas viram uma mensagem pronta para mandar pelo WhatsApp ao M&A/Strategic Finance.'}</p><div class="rev">${resumoHtml(S,true)||'<p class="sub">Nada preenchido ainda.</p>'}</div>${errs.envio?`<p class="err">${esc(errs.envio)}</p>`:''}`}
 
 const RENDER=[sDeal,sVenue,sRec,sCost,sPrazo,sEstr,sEnt,sRev];
 function valida(i){errs={};const bad=(k,m)=>errs[k]=m;
@@ -221,12 +222,17 @@ async function gravar(){if(!db||!user)return false;
   const doc={...JSON.parse(JSON.stringify(S)),schema:1,status:'novo',enviado_em:agora,autor_id:uid,autor_email:(me&&me.email)||S.email||''};
   await db.doc('respostas/'+uid).set({atualizado_em:agora,autor_email:doc.autor_email});
   await db.collection('respostas/'+uid+'/envios').add(doc);return true}catch(x){return false}}
+async function gravarPlanilha(){if(!RECEPTOR)return false;
+ try{const r=await fetch(RECEPTOR,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+  body:JSON.stringify({deal:S.deal||'',nome:S.nome||'',contato:S.email||'',categoria:S.categoria||'',modelo:S.modelo||'',mensagem:mensagem(S),dados:S})});
+  const j=await r.json();return !!(j&&j.ok)}catch(x){return false}}
 async function enviar(){const bad=firstBad();if(bad>=0){go(bad);valida(bad);render();return}
- sending=true;render();const ok=await gravar();sending=false;
+ sending=true;render();const ok=(await gravar())||(await gravarPlanilha());sending=false;
+ if(ok){try{localStorage.removeItem(DRAFT)}catch(x){}}
  const msg=mensagem(S),wa='https://wa.me/?text='+encodeURIComponent(msg);
  document.getElementById('rail').innerHTML='';
- document.getElementById('panel').innerHTML=`<h2>${ok?'Recebido, obrigado':'Falta um passo: mande pelo WhatsApp'}</h2><p class="sub">${ok?'Suas respostas ficaram gravadas para o M&A/Strategic Finance. Se quiser, mande também pelo WhatsApp.':'Toque no botão: o WhatsApp abre com a mensagem pronta. Escolha o contato de quem te mandou o link e envie.'}</p>
- <div class="acts" style="justify-content:flex-start"><a class="btn pri" href="${esc(wa)}" target="_blank" rel="noopener" style="text-decoration:none">Enviar pelo WhatsApp</a><button class="btn" id="copiar">Copiar respostas</button></div>
+ document.getElementById('panel').innerHTML=`<h2>${ok?'Recebido, obrigado':'Falta um passo: mande pelo WhatsApp'}</h2><p class="sub">${ok?'Suas respostas chegaram ao M&A/Strategic Finance. Não precisa fazer mais nada.':'Toque no botão: o WhatsApp abre com a mensagem pronta. Escolha o contato de quem te mandou o link e envie.'}</p>
+ <div class="acts" style="justify-content:flex-start"><a class="btn${ok?'':' pri'}" href="${esc(wa)}" target="_blank" rel="noopener" style="text-decoration:none">${ok?'Mandar uma cópia pelo WhatsApp':'Enviar pelo WhatsApp'}</a><button class="btn" id="copiar">Copiar respostas</button></div>
  <p class="note" id="copiado" aria-live="polite"></p><textarea id="msg" readonly rows="8" style="margin-top:10px;font-size:14px">${esc(msg)}</textarea>
  <div class="acts"><button class="btn lnk" data-go="7">Voltar e corrigir</button><button class="btn" id="novo">Novo kickoff</button></div>`;
  window.scrollTo({top:0})}
