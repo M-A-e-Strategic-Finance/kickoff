@@ -72,7 +72,7 @@ table.t{width:100%;border-collapse:collapse}table.t th{font-size:12.5px;color:va
 <body>
 <div class="wrap">
   <div class="top">
-    <div><h1>Kickoff de deal</h1><p class="sub">Leva poucos minutos. Preencha só o que souber; o Venues completa o resto.</p></div>
+    <div><h1>Kickoff de deal</h1><p class="sub">Preencha o que souber.</p></div>
     <button class="btn lnk" id="verResp" hidden>Respostas recebidas</button>
   </div>
   <nav class="rail" id="rail" aria-label="Etapas"></nav>
@@ -81,7 +81,7 @@ table.t{width:100%;border-collapse:collapse}table.t th{font-size:12.5px;color:va
 <script>
 {
 const DRAFT='kickoff-rascunho-v1';
-const STEPS=['O deal','Venue e eventos','Receitas','Custos','Prazos e obra','Estrutura','Entrega','Revisar e enviar'];
+const STEPS=['O deal','Venue e eventos','Receitas','Custos','Obra','Estrutura','Entrega','Revisar e enviar'];
 const BUSCA=['Gestão de agenda','Parceria comercial','Exclusividade + infraestrutura','Reforma e operação','Aquisição e/ou construção','Outro'];
 const CRIT=['Estratégico, mesmo com retorno menor','Financeiro: VPL positivo e TIR acima do custo de capital','Os dois'];
 const MODELO=['Aquisição','JV','Gestão de agenda','Operação','A definir','Outro'];
@@ -130,7 +130,9 @@ function sDeal(){return `<h2>O deal</h2><p class="sub">O básico para abrir o de
  Q('O que a 30e busca?',chips('busca',BUSCA)+(has('busca','Outro')?`<div style="margin-top:8px">${txt('buscaOutro','Qual outro objetivo?')}</div>`:''),{r:1,e:'busca'})+
  Q('Critério de decisão',chips('criterio',CRIT,false),{r:1,e:'criterio'})+
  Q('Modelo de negócio',chips('modelo',MODELO,false)+(get('modelo')==='Outro'?`<div style="margin-top:8px">${txt('modeloOutro','Qual outro modelo?')}</div>`:''),{r:1,e:'modelo'})+
- Q('Foco ou ponto específico',area('foco','Ex.: garantir datas, tirar o ativo de um concorrente. Uma linha basta.'))}
+ Q('Foco ou ponto específico',area('foco','Ex.: garantir datas, tirar o ativo de um concorrente. Uma linha basta.'))+
+ Q('Prazos do deal',`<div class="grid">${mini('Assinatura / aquisição (mês/ano)',txt('prazo.aquisicao','mm/aaaa',{a:'Assinatura'}))}${mini('Início da operação (mês/ano)',txt('prazo.inicio','mm/aaaa',{a:'Início da operação'}))}${mini('Prazo do contrato (anos)',txt('prazo.contrato','',{n:1,a:'Prazo do contrato'}))}${mini('Horizonte do modelo (anos)',txt('prazo.anos','',{n:1,a:'Horizonte do modelo'}))}</div>`,{h:'Datas aproximadas bastam.'})+
+ Q('Preço de aquisição ou valor de entrada (R$ MM)',txt('prazo.investimento','Valor ou faixa; "não sei" vale',{a:'Preço de aquisição'}))}
 
 function sVenue(){return `<h2>Venue e eventos</h2><p class="sub">Capacidade e agenda em regime. A ocupação vem dos shows.</p>`+
  `<div class="grid" style="margin-top:14px">${mini('Capacidade (pessoas)',txt('capacidade','10.000',{n:1,a:'Capacidade'}))}${mini('Algum venue parecido como referência?',txt('referencia','Nome de um venue parecido',{a:'Venue de referência'}))}</div>`+
@@ -148,13 +150,10 @@ function sCost(){return `<h2>Custos</h2><p class="sub">Informe o total. Se soube
  Q('Outros custos relevantes',area('custo.outros','Comissões, custos que a contraparte absorve… Deixe em branco se não sabe.'))}
 
 function sim(p,lab,inner,o={}){return Q(lab,chips(p,SNO,false)+(get(p)==='Sim'?`<div class="box">${inner}</div>`:''),o)}
-function sPrazo(){return `<h2>Prazos e obra</h2><p class="sub">Datas aproximadas bastam.</p>`+
- `<div class="grid" style="margin-top:14px">${mini('Início da operação (mês/ano)',txt('prazo.inicio','03/2027',{a:'Início da operação'}))}${mini('Período operacional (anos)',txt('prazo.anos','20',{n:1,a:'Período operacional'}))}${mini('Aquisição / assinatura (mês/ano)',txt('prazo.aquisicao','',{a:'Aquisição'}))}</div>`+
- sim('prazo.preop','Há período pré-operacional?',`<div class="grid">${mini('Duração (meses)',txt('prazo.preopMeses','12',{n:1,a:'Duração'}))}${mini('Custo mensal (R$ mil)',txt('prazo.preopCusto','',{n:1,a:'Custo mensal'}))}</div>`,{h:'Obra, reforma ou licenças antes de abrir.'})+
- sim('prazo.obra','Há obra ou CAPEX?',`<div class="grid">${mini('CAPEX total (R$ MM)',txt('prazo.capex','50',{n:1,a:'CAPEX'}))}${mini('Tempo de obra (meses)',txt('prazo.obraMeses','18',{n:1,a:'Tempo de obra'}))}</div><div style="margin-top:10px">${area('prazo.capexQuem','Cronograma e quem paga. Ex.: 40% no ano 0, 60% no ano 1; 30e paga 100%.')}</div>`)+
- Q('Investimento inicial ou preço de aquisição (R$ MM)',txt('prazo.investimento','Valor ou faixa; "não sei" vale',{a:'Investimento inicial'}))+
- Q('Observações de prazo',area('prazo.obs','Ex.: término da obra, renovação do contrato.'))}
-
+function sPrazo(){return `<h2>Obra</h2><p class="sub">Só o que for da obra. Datas aproximadas bastam.</p>`+
+ sim('prazo.preop','Há período pré-operacional?',`<div class="grid">${mini('Duração (meses)',txt('prazo.preopMeses','',{n:1,a:'Duração'}))}${mini('Custo mensal (R$ mil)',txt('prazo.preopCusto','',{n:1,a:'Custo mensal'}))}</div>`,{h:'Obra, reforma ou licenças antes de abrir.'})+
+ sim('prazo.obra','Há obra ou CAPEX?',`<div class="grid">${mini('CAPEX total (R$ MM)',txt('prazo.capex','',{n:1,a:'CAPEX'}))}${mini('Início da obra (mês/ano)',txt('prazo.obraInicio','mm/aaaa',{a:'Início da obra'}))}${mini('Fim da obra (mês/ano)',txt('prazo.obraFim','mm/aaaa',{a:'Fim da obra'}))}</div><div style="margin-top:10px">${area('prazo.capexQuem','Cronograma e quem paga. Ex.: 40% no ano 0, 60% no ano 1; 30e paga 100%.')}</div>`)+
+ Q('Observações da obra',area('prazo.obs','Ex.: licenças pendentes, obra em fases, risco de atraso.'))}
 function sEstr(){return `<h2>Estrutura e contraparte</h2><p class="sub">Como o dinheiro entra e sai além da operação.</p>`+
  sim('estr.divida','Pretendemos usar dívida?',area('estr.dividaTxt','Quanto (R$ MM) e de que tipo: bancária, debêntures…'),{r:1,e:'divida'})+
  sim('estr.repasse','Há repasse para a contraparte?',area('estr.repasseTxt','Ex.: 10% da receita líquida ao clube; R$ 50 mil por mês ao Estado.'))+
@@ -163,29 +162,29 @@ function sEstr(){return `<h2>Estrutura e contraparte</h2><p class="sub">Como o d
  Q('Quem é a contraparte?',txt('estr.contraparte','Clube, governo, dono do ativo…'))+
  Q('O que já foi sinalizado ou proposto?',area('estr.sinalizado','Interesse, formato ou preço. Se nada, deixe em branco.'))}
 
-function sEnt(){return `<h2>Entrega</h2><p class="sub">O que você espera do Venues primeiro.</p>`+
+function sEnt(){return `<h2>Entrega</h2><p class="sub">O que você espera do M&A/Strategic Finance primeiro.</p>`+
  Q('Primeira entrega',chips('entrega',ENTREGA)+(has('entrega','Outro')?`<div style="margin-top:8px">${txt('entregaOutro','Qual outra entrega?')}</div>`:''),{r:1,e:'entrega'})+
  Q('Algo mais que ajude a modelar?',area('extra','Um risco, uma premissa, um contato, um número que você sabe.',3))+
- `<div class="grid" style="margin-top:18px">${mini('Seu nome <span class="req">*</span>',txt('nome','Nome e sobrenome',{a:'Seu nome'}))}${mini('Telefone ou e-mail (opcional)',txt('email','Para o Venues tirar dúvidas',{a:'Contato'}))}</div>${errs.quem?`<p class="err">${errs.quem}</p>`:''}`+
+ `<div class="grid" style="margin-top:18px">${mini('Seu nome <span class="req">*</span>',txt('nome','Nome e sobrenome',{a:'Seu nome'}))}${mini('Telefone ou e-mail (opcional)',txt('email','Para o M&A/Strategic Finance tirar dúvidas',{a:'Contato'}))}</div>${errs.quem?`<p class="err">${errs.quem}</p>`:''}`+
  `<p class="note">Tem documentos do deal (teaser, modelo, material da contraparte)? Mande pelo WhatsApp ou por e-mail junto com as respostas.</p>`}
 
 /* resumo legível: usado na revisão e na lista de respostas */
 function resumo(d){const g=p=>p.split('.').reduce((o,k)=>o==null?undefined:o[k],d),L=[],sec=(t,i,ls)=>{ls=ls.filter(Boolean);if(ls.length)L.push([t,i,ls])},v=x=>x==null||x===''?null:x,
  m=p=>{const o=g(p)||{};const a=['m','b','w'].map(c=>v(o[c])??'–');return a.every(x=>x==='–')?null:a.join(' / ')};
  sec('Quem respondeu',6,[v(d.nome)&&d.nome+(v(d.email)?' · '+d.email:'')]);
- sec('O deal',0,[v(d.deal)&&'Deal: '+d.deal,v(d.categoria)&&'Categoria: '+d.categoria,(d.existe||[]).length&&'Já existe: '+d.existe.join(', '),(d.busca||[]).length&&'Busca: '+d.busca.join(', ')+(v(d.buscaOutro)?' ('+d.buscaOutro+')':''),v(d.criterio)&&'Critério: '+d.criterio,v(d.modelo)&&'Modelo: '+d.modelo+(v(d.modeloOutro)?' ('+d.modeloOutro+')':''),v(d.foco)&&'Foco: '+d.foco]);
+ sec('O deal',0,[v(d.deal)&&'Deal: '+d.deal,v(d.categoria)&&'Categoria: '+d.categoria,(d.existe||[]).length&&'Já existe: '+d.existe.join(', '),(d.busca||[]).length&&'Busca: '+d.busca.join(', ')+(v(d.buscaOutro)?' ('+d.buscaOutro+')':''),v(d.criterio)&&'Critério: '+d.criterio,v(d.modelo)&&'Modelo: '+d.modelo+(v(d.modeloOutro)?' ('+d.modeloOutro+')':''),v(d.foco)&&'Foco: '+d.foco,...(pz=>[v(pz.aquisicao)&&'Assinatura: '+pz.aquisicao,v(pz.inicio)&&'Início da operação: '+pz.inicio,v(pz.contrato)&&'Prazo do contrato: '+pz.contrato+' anos',v(pz.anos)&&'Horizonte do modelo: '+pz.anos+' anos',v(pz.investimento)&&'Preço de aquisição: '+pz.investimento])(d.prazo||{})]);
  sec('Venue e eventos',1,[v(d.referencia)&&'Referência: '+d.referencia+(v(d.referenciaOutro)?' ('+d.referenciaOutro+')':''),v(d.capacidade)&&'Capacidade: '+d.capacidade,...EVT.filter(e=>(d.eventos||[]).includes(e[1])).map(([k,n])=>n+' por ano (M/B/W): '+(m('evt.'+k)||'–')+(k==='outros'&&v(g('evt.outros.qual'))?' · '+g('evt.outros.qual'):''))]);
  sec('Receitas',2,REC.filter(r=>(d.receitas||[]).includes(r.n)).map(r=>{const p='rec.'+r.k,o=g(p)||{},sh=(v(o.share30e)||v(o.shareParceiro))?` · share 30e ${v(o.share30e)?o.share30e+'%':'–'} / parceiro ${v(o.shareParceiro)?o.shareParceiro+'%':'–'}`:'';
   if(r.k==='hosp'){const ps=HOSP.map(([k,n])=>{const q=(o.prod||{})[k]||{};return (v(q.unid)||v(q.lug)||v(q.preco))?`${k==='outro'?(q.nome||'Outro'):n} ${q.unid||'–'} un. × ${q.lug||'–'} lug. × R$ ${q.preco||'–'}`:null}).filter(Boolean);return 'Hospitalidade: '+(ps.join('; ')||'sem produtos')+sh+(v(o.pontos)?' · '+o.pontos:'')}
   return r.n+': '+(r.x&&v(o[r.x[0]])?r.x[1]+' '+o[r.x[0]]+' · ':'')+r.m+' '+(m(p)||'–')+sh+(v(o.pontos)?' · '+o.pontos:'')}));
  sec('Custos',3,[...COST.map(c=>{const o=g('custo.'+c.k)||{},it=(o.itens||[]).map(i=>i==='Outros'?`outros${o.v&&o.v.outros_txt?' ('+o.v.outros_txt+')':''} ${(o.v||{}).outros||'–'}`:`${i.toLowerCase()} ${(o.v||{})[slug(i)]||'–'}`);return (v(o.total)||it.length||v(o.pessoas))?`${c.n} (${c.u}): ${o.total||'–'}${c.k==='sga'&&v(o.pessoas)?' · '+o.pessoas+' pessoas':''}${it.length?' · '+it.join(', '):''}`:null}),v(g('custo.outros'))&&'Outros custos: '+g('custo.outros')]);
- const pr=d.prazo||{};sec('Prazos e obra',4,[v(pr.inicio)&&'Início da operação: '+pr.inicio,v(pr.anos)&&'Período operacional: '+pr.anos+' anos',v(pr.aquisicao)&&'Aquisição: '+pr.aquisicao,v(pr.preop)&&'Pré-operacional: '+pr.preop+(pr.preop==='Sim'?` · ${pr.preopMeses||'–'} meses · R$ ${pr.preopCusto||'–'} mil/mês`:''),v(pr.obra)&&'Obra/CAPEX: '+pr.obra+(pr.obra==='Sim'?` · R$ ${pr.capex||'–'} MM · ${pr.obraMeses||'–'} meses${v(pr.capexQuem)?' · '+pr.capexQuem:''}`:''),v(pr.investimento)&&'Investimento inicial: '+pr.investimento,v(pr.obs)&&'Obs.: '+pr.obs]);
+ const pr=d.prazo||{};sec('Obra',4,[v(pr.preop)&&'Pré-operacional: '+pr.preop+(pr.preop==='Sim'?` · ${pr.preopMeses||'–'} meses · R$ ${pr.preopCusto||'–'} mil/mês`:''),v(pr.obra)&&'Obra/CAPEX: '+pr.obra+(pr.obra==='Sim'?` · R$ ${pr.capex||'–'} MM · obra ${pr.obraInicio||'–'} a ${pr.obraFim||'–'}${v(pr.capexQuem)?' · '+pr.capexQuem:''}`:''),v(pr.obs)&&'Obs.: '+pr.obs]);
  const e=d.estr||{},yn=(k,n)=>v(e[k])&&n+': '+e[k]+(e[k]==='Sim'&&v(e[k+'Txt'])?' · '+e[k+'Txt']:'');sec('Estrutura e contraparte',5,[yn('divida','Dívida'),yn('repasse','Repasse'),yn('outorga','Outorga'),yn('minimo','Mínimo garantido'),v(e.contraparte)&&'Contraparte: '+e.contraparte,v(e.sinalizado)&&'Sinalizado: '+e.sinalizado]);
  sec('Entrega',6,[(d.entrega||[]).length&&'Primeira entrega: '+d.entrega.join(', ')+(v(d.entregaOutro)?' ('+d.entregaOutro+')':''),v(d.extra)&&'Mais: '+d.extra]);
  return L}
 const resumoHtml=(d,edit)=>resumo(d).map(([t,i,ls])=>`<section><h3>${esc(t)}${edit?`<button class="btn lnk" data-go="${i}">Editar</button>`:''}</h3><ul>${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></section>`).join('');
 
-function sRev(){return `<h2>Revisar e enviar</h2><p class="sub">Confira. Ao enviar, suas respostas viram uma mensagem pronta para mandar pelo WhatsApp ao Venues.</p><div class="rev">${resumoHtml(S,true)||'<p class="sub">Nada preenchido ainda.</p>'}</div>${errs.envio?`<p class="err">${esc(errs.envio)}</p>`:''}`}
+function sRev(){return `<h2>Revisar e enviar</h2><p class="sub">Confira. Ao enviar, suas respostas viram uma mensagem pronta para mandar pelo WhatsApp ao M&A/Strategic Finance.</p><div class="rev">${resumoHtml(S,true)||'<p class="sub">Nada preenchido ainda.</p>'}</div>${errs.envio?`<p class="err">${esc(errs.envio)}</p>`:''}`}
 
 const RENDER=[sDeal,sVenue,sRec,sCost,sPrazo,sEstr,sEnt,sRev];
 function valida(i){errs={};const bad=(k,m)=>errs[k]=m;
@@ -226,7 +225,7 @@ async function enviar(){const bad=firstBad();if(bad>=0){go(bad);valida(bad);rend
  sending=true;render();const ok=await gravar();sending=false;
  const msg=mensagem(S),wa='https://wa.me/?text='+encodeURIComponent(msg);
  document.getElementById('rail').innerHTML='';
- document.getElementById('panel').innerHTML=`<h2>${ok?'Recebido, obrigado':'Falta um passo: mande pelo WhatsApp'}</h2><p class="sub">${ok?'Suas respostas ficaram gravadas para o Venues. Se quiser, mande também pelo WhatsApp.':'Toque no botão: o WhatsApp abre com a mensagem pronta. Escolha o contato de quem te mandou o link e envie.'}</p>
+ document.getElementById('panel').innerHTML=`<h2>${ok?'Recebido, obrigado':'Falta um passo: mande pelo WhatsApp'}</h2><p class="sub">${ok?'Suas respostas ficaram gravadas para o M&A/Strategic Finance. Se quiser, mande também pelo WhatsApp.':'Toque no botão: o WhatsApp abre com a mensagem pronta. Escolha o contato de quem te mandou o link e envie.'}</p>
  <div class="acts" style="justify-content:flex-start"><a class="btn pri" href="${esc(wa)}" target="_blank" rel="noopener" style="text-decoration:none">Enviar pelo WhatsApp</a><button class="btn" id="copiar">Copiar respostas</button></div>
  <p class="note" id="copiado" aria-live="polite"></p><textarea id="msg" readonly rows="8" style="margin-top:10px;font-size:14px">${esc(msg)}</textarea>
  <div class="acts"><button class="btn lnk" data-go="7">Voltar e corrigir</button><button class="btn" id="novo">Novo kickoff</button></div>`;
