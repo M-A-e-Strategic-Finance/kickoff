@@ -72,7 +72,7 @@ table.t{width:100%;border-collapse:collapse}table.t th{font-size:12.5px;color:va
 <body>
 <div class="wrap">
   <div class="top">
-    <div><h1>Kickoff de deal</h1><p class="sub">Leva poucos minutos. Preencha só o que souber; o M&A completa o resto.</p></div>
+    <div><h1>Kickoff de deal</h1><p class="sub">Leva poucos minutos. Preencha só o que souber; o Venues completa o resto.</p></div>
     <button class="btn lnk" id="verResp" hidden>Respostas recebidas</button>
   </div>
   <nav class="rail" id="rail" aria-label="Etapas"></nav>
@@ -163,10 +163,10 @@ function sEstr(){return `<h2>Estrutura e contraparte</h2><p class="sub">Como o d
  Q('Quem é a contraparte?',txt('estr.contraparte','Clube, governo, dono do ativo…'))+
  Q('O que já foi sinalizado ou proposto?',area('estr.sinalizado','Interesse, formato ou preço. Se nada, deixe em branco.'))}
 
-function sEnt(){return `<h2>Entrega</h2><p class="sub">O que você espera do M&A primeiro.</p>`+
+function sEnt(){return `<h2>Entrega</h2><p class="sub">O que você espera do Venues primeiro.</p>`+
  Q('Primeira entrega',chips('entrega',ENTREGA)+(has('entrega','Outro')?`<div style="margin-top:8px">${txt('entregaOutro','Qual outra entrega?')}</div>`:''),{r:1,e:'entrega'})+
  Q('Algo mais que ajude a modelar?',area('extra','Um risco, uma premissa, um contato, um número que você sabe.',3))+
- `<div class="grid" style="margin-top:18px">${mini('Seu nome <span class="req">*</span>',txt('nome','Nome e sobrenome',{a:'Seu nome'}))}${mini('Telefone ou e-mail (opcional)',txt('email','Para o M&A tirar dúvidas',{a:'Contato'}))}</div>${errs.quem?`<p class="err">${errs.quem}</p>`:''}`+
+ `<div class="grid" style="margin-top:18px">${mini('Seu nome <span class="req">*</span>',txt('nome','Nome e sobrenome',{a:'Seu nome'}))}${mini('Telefone ou e-mail (opcional)',txt('email','Para o Venues tirar dúvidas',{a:'Contato'}))}</div>${errs.quem?`<p class="err">${errs.quem}</p>`:''}`+
  `<p class="note">Tem documentos do deal (teaser, modelo, material da contraparte)? Mande pelo WhatsApp ou por e-mail junto com as respostas.</p>`}
 
 /* resumo legível: usado na revisão e na lista de respostas */
@@ -185,7 +185,7 @@ function resumo(d){const g=p=>p.split('.').reduce((o,k)=>o==null?undefined:o[k],
  return L}
 const resumoHtml=(d,edit)=>resumo(d).map(([t,i,ls])=>`<section><h3>${esc(t)}${edit?`<button class="btn lnk" data-go="${i}">Editar</button>`:''}</h3><ul>${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></section>`).join('');
 
-function sRev(){return `<h2>Revisar e enviar</h2><p class="sub">Confira. Ao enviar, suas respostas viram uma mensagem pronta para mandar pelo WhatsApp ao M&A.</p><div class="rev">${resumoHtml(S,true)||'<p class="sub">Nada preenchido ainda.</p>'}</div>${errs.envio?`<p class="err">${esc(errs.envio)}</p>`:''}`}
+function sRev(){return `<h2>Revisar e enviar</h2><p class="sub">Confira. Ao enviar, suas respostas viram uma mensagem pronta para mandar pelo WhatsApp ao Venues.</p><div class="rev">${resumoHtml(S,true)||'<p class="sub">Nada preenchido ainda.</p>'}</div>${errs.envio?`<p class="err">${esc(errs.envio)}</p>`:''}`}
 
 const RENDER=[sDeal,sVenue,sRec,sCost,sPrazo,sEstr,sEnt,sRev];
 function valida(i){errs={};const bad=(k,m)=>errs[k]=m;
@@ -226,7 +226,7 @@ async function enviar(){const bad=firstBad();if(bad>=0){go(bad);valida(bad);rend
  sending=true;render();const ok=await gravar();sending=false;
  const msg=mensagem(S),wa='https://wa.me/?text='+encodeURIComponent(msg);
  document.getElementById('rail').innerHTML='';
- document.getElementById('panel').innerHTML=`<h2>${ok?'Recebido, obrigado':'Falta um passo: mande pelo WhatsApp'}</h2><p class="sub">${ok?'Suas respostas ficaram gravadas para o M&A. Se quiser, mande também pelo WhatsApp.':'Toque no botão: o WhatsApp abre com a mensagem pronta. Escolha o contato de quem te mandou o link e envie.'}</p>
+ document.getElementById('panel').innerHTML=`<h2>${ok?'Recebido, obrigado':'Falta um passo: mande pelo WhatsApp'}</h2><p class="sub">${ok?'Suas respostas ficaram gravadas para o Venues. Se quiser, mande também pelo WhatsApp.':'Toque no botão: o WhatsApp abre com a mensagem pronta. Escolha o contato de quem te mandou o link e envie.'}</p>
  <div class="acts" style="justify-content:flex-start"><a class="btn pri" href="${esc(wa)}" target="_blank" rel="noopener" style="text-decoration:none">Enviar pelo WhatsApp</a><button class="btn" id="copiar">Copiar respostas</button></div>
  <p class="note" id="copiado" aria-live="polite"></p><textarea id="msg" readonly rows="8" style="margin-top:10px;font-size:14px">${esc(msg)}</textarea>
  <div class="acts"><button class="btn lnk" data-go="7">Voltar e corrigir</button><button class="btn" id="novo">Novo kickoff</button></div>`;
