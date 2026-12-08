@@ -93,10 +93,11 @@ const REC=[
  {k:'hosp',n:'Hospitalidade'},
  {k:'merch',n:'Merchandising',m:'Per capita (R$) ou % das vendas',ph:['12','10','8']},
  {k:'patro',n:'Patrocínio / naming',m:'R$ MM por ano',ph:['8','6','4'],x:['prazo','Prazo do contrato (anos)','10']},
- {k:'loc',n:'Locação do espaço',m:'Locações por ano',ph:['12','10','6'],rampa:1,x:['diaria','Diária (R$ mil)','300']},
+ {k:'loc',n:'Locação do espaço'},
  {k:'fee',n:'Facility fee',m:'R$ por ingresso',ph:['5','4','3'],x:['quem','Quem paga a quem','Promotor ao venue','t']},
  {k:'estac',n:'Estacionamento',m:'Ticket médio (R$)',ph:['60','50','40'],x:['vagas','Vagas','1.500']},
  {k:'outra',n:'Outra',m:'Valor (R$ mil por ano)',ph:['','',''],x:['qual','Qual receita','Tours, mídia…','t']}];
+const LOCT=[['prop','Shows da 30e (eventos próprios)'],['terc','Shows de terceiros'],['corp','Eventos corporativos'],['esp','Esportes e outros eventos'],['avul','Datas avulsas para terceiros (feiras, gravações…)']];
 const HOSP=[['camarote','Camarote'],['season','Season / lounge'],['vip','Área VIP por evento'],['outro','Outro']];
 const COST=[
  {k:'fixo',n:'Custo fixo',u:'R$ mil por mês',ph:'400',it:['Manutenção','Utilities','Segurança','Limpeza','Seguros e IPTU','Outros']},
@@ -130,6 +131,7 @@ const temRampa=p=>!!get(p+'.temRampa');
 const qtd=(p,ph)=>temRampa(p)?rampa(p,ph):mbw(p,ph);
 const chipRampa=p=>`<div style="margin-top:8px">${chips(p+'.temRampa',['Tem rampa até o regime (ano 1 e ano 2 menores)'],false)}</div>`;
 const ocup=(p,ph)=>`<h3 style="margin-top:14px">Ocupação média · % da capacidade</h3><p class="hint">Público médio por evento sobre a capacidade.</p>${mbw(p+'.ocup',ph)}`;
+const tier=(p,ph=['','',''])=>`<div class="grid" style="margin-top:6px">${['aaa','aa','a'].map((t,i)=>mini(t.toUpperCase(),txt(p+'.'+t,ph[i],{n:1,a:p+' '+t.toUpperCase()}))).join('')}</div>`;
 const mix=p=>`<div class="grid" style="margin-top:6px">${mini('AAA (%)',txt(p+'.aaa','20',{n:1,a:'Shows AAA'}))}${mini('AA (%)',txt(p+'.aa','40',{n:1,a:'Shows AA'}))}${mini('A (%)',txt(p+'.a','40',{n:1,a:'Shows A'}))}</div>`;
 const shares=p=>`${mini('Share 30e (%)',txt(p+'.share30e','60',{n:1,a:'Share 30e'}))}${mini('Share parceiro (%)',txt(p+'.shareParceiro','40',{n:1,a:'Share parceiro'}))}`;
 
@@ -146,11 +148,19 @@ function sDeal(){return `<h2>O deal</h2><p class="sub">O básico para abrir o de
 function sVenue(){return `<h2>Venue e eventos</h2><p class="sub">Capacidade, agenda e ocupação em cada cenário.</p>`+
  `<div class="grid" style="margin-top:14px">${mini('Capacidade (pessoas)',txt('capacidade','10.000',{n:1,a:'Capacidade'}))}${mini('Algum venue parecido como referência?',txt('referencia','Nome de um venue parecido',{a:'Venue de referência'}))}</div>`+
  Q('Que eventos o venue recebe?',chips('eventos',EVT.map(e=>e[1])),{h:'Cada tipo marcado pede o número por ano em cada cenário.'})+
- EVT.filter(e=>has('eventos',e[1])).map(([k,n])=>`<div class="box"><h3>${n} · nº por ano</h3>${k==='outros'?`<div style="margin-bottom:8px">${txt('evt.outros.qual','Quais? Ex.: vôlei, feiras')}</div>`:''}${k==='shows'?`<p class="hint">Rampa até o regime. Se não souber, preencha só o ano 3 em diante.</p>${rampa('evt.shows')}<h3 style="margin-top:14px">Porte dos shows · % do total</h3><p class="hint">AAA: os maiores (grandes turnês). A: os menores. Soma 100%.</p>${mix('evt.shows.mix')}${errs.mix?`<p class="err">${errs.mix}</p>`:''}${ocup('evt.shows',['90','80','70'])}`:qtd('evt.'+k,['40','30','20'])+chipRampa('evt.'+k)+ocup('evt.'+k,k==='corp'?['60','50','40']:['80','70','60'])}</div>`).join('')}
+ EVT.filter(e=>has('eventos',e[1])).map(([k,n])=>`<div class="box"><h3>${n} · nº por ano</h3>${k==='outros'?`<div style="margin-bottom:8px">${txt('evt.outros.qual','Quais? Ex.: vôlei, feiras')}</div>`:''}${k==='shows'?`<p class="hint">Rampa até o regime. Se não souber, preencha só o ano 3 em diante.</p>${rampa('evt.shows')}<h3 style="margin-top:14px">Porte dos shows · % do total</h3><p class="hint">AAA: os maiores (grandes turnês). A: os menores. Soma 100%.</p>${mix('evt.shows.mix')}${errs.mix?`<p class="err">${errs.mix}</p>`:''}<p class="hint" style="margin-top:8px">Conte todos os shows, da 30e e de terceiros. Os de terceiros se detalham em Receitas › Locação do espaço.</p>${ocup('evt.shows',['90','80','70'])}`:qtd('evt.'+k,['40','30','20'])+chipRampa('evt.'+k)+ocup('evt.'+k,k==='corp'?['60','50','40']:['80','70','60'])}</div>`).join('')}
 
-function recBox(r){const p='rec.'+r.k;
+function locBox(){const p='rec.loc',tp=LOCT.filter(([k,n])=>has(p+'.tipos',n));
+ const parte=([k,n])=>{const q=p+'.'+k,sh=`<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px">${shares(q)}</div>`;let c='';
+  if(k==='prop')c=`<p class="mini" style="margin:4px 0 0">Preço por data (R$ mil), por porte do show</p>${tier(q+'.preco')}`;
+  if(k==='terc')c=`<p class="mini" style="margin:4px 0 6px">Shows de terceiros por ano (parte dos shows da etapa Venue)</p>${qtd(q,['20','15','10'])}${chipRampa(q)}<p class="mini" style="margin:12px 0 0">Porte · % dos shows de terceiros (soma 100%)</p>${mix(q+'.mix')}${errs.mixTerc?`<p class="err">${errs.mixTerc}</p>`:''}<p class="mini" style="margin:12px 0 0">Preço por data (R$ mil), por porte do show</p>${tier(q+'.preco')}`;
+  if(k==='corp'||k==='esp')c=mini('Preço por data (R$ mil)',txt(q+'.preco','150',{n:1,a:n+' preço por data'}));
+  if(k==='avul')c=`${mini('Diária (R$ mil)',txt(q+'.diaria','150',{n:1,a:'Diária'}))}<p class="mini" style="margin:12px 0 6px">Datas por ano</p>${qtd(q,['40','30','20'])}${chipRampa(q)}`;
+  return `<div style="border-top:1px solid var(--line2);margin-top:14px;padding-top:12px"><h3>${esc(n)}</h3>${c}${sh}</div>`};
+ return `<div class="box"><h3>Locação do espaço</h3><p class="hint">Quem usa o espaço paga uma locação por data, e o resultado se divide entre a 30e e o parceiro. Preço e share mudam conforme quem usa: marque cada caso.</p>${chips(p+'.tipos',LOCT.map(e=>e[1]))}${tp.map(parte).join('')}<div style="margin-top:12px">${area(p+'.pontos','Pontos e premissas (opcional)')}</div></div>`}
+function recBox(r){const p='rec.'+r.k;if(r.k==='loc')return locBox();
  if(r.k==='hosp')return `<div class="box"><h3>Hospitalidade</h3><table class="t"><thead><tr><th>Produto</th><th>Unidades</th><th>Lugares</th><th>Preço médio (R$)</th></tr></thead><tbody>${HOSP.map(([k,n])=>`<tr><td>${k==='outro'?txt(p+'.prod.outro.nome','Outro produto'):n}</td><td>${txt(p+'.prod.'+k+'.unid',k==='camarote'?'20':'',{n:1,a:n+' unidades'})}</td><td>${txt(p+'.prod.'+k+'.lug',k==='camarote'?'15':'',{n:1,a:n+' lugares'})}</td><td>${txt(p+'.prod.'+k+'.preco',k==='camarote'?'1.200':'',{n:1,a:n+' preço'})}</td></tr>`).join('')}</tbody></table><p class="note" style="margin:4px 0 10px">Preencha só os produtos que existem. Preço por lugar por evento, ou da temporada no season.</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${shares(p)}</div><div style="margin-top:10px">${area(p+'.pontos','Pontos e premissas (opcional)')}</div></div>`;
- return `<div class="box"><h3>${esc(r.n)}</h3>${r.x?`<div style="margin-bottom:10px">${mini(r.x[1],txt(p+'.'+r.x[0],r.x[2],{n:r.x[3]!=='t',a:r.x[1]}))}</div>`:''}<div class="recrow"><div><span class="mini">${esc(r.m)}</span>${r.rampa?qtd(p,r.ph):mbw(p,r.ph)}</div>${shares(p)}</div>${r.rampa?chipRampa(p):''}<div style="margin-top:10px">${area(p+'.pontos','Pontos e premissas (opcional)')}</div></div>`}
+ return `<div class="box"><h3>${esc(r.n)}</h3>${r.x?`<div style="margin-bottom:10px">${mini(r.x[1],txt(p+'.'+r.x[0],r.x[2],{n:r.x[3]!=='t',a:r.x[1]}))}</div>`:''}<div class="recrow"><div><span class="mini">${esc(r.m)}</span>${mbw(p,r.ph)}</div>${shares(p)}</div><div style="margin-top:10px">${area(p+'.pontos','Pontos e premissas (opcional)')}</div></div>`}
 function sRec(){return `<h2>Receitas</h2><p class="sub">Marque as linhas do deal. Cada uma abre um cartão; valores por cenário, em ano típico de operação.</p>`+
  Q('Quais receitas entram?',chips('receitas',REC.map(r=>r.n)))+REC.filter(r=>has('receitas',r.n)).map(recBox).join('')}
 
@@ -186,8 +196,14 @@ function resumo(d){const g=p=>p.split('.').reduce((o,k)=>o==null?undefined:o[k],
  sec('O deal',0,[v(d.deal)&&'Deal: '+d.deal,v(d.categoria)&&'Categoria: '+d.categoria,(d.existe||[]).length&&'Já existe: '+d.existe.join(', '),(d.busca||[]).length&&'Busca: '+d.busca.join(', ')+(v(d.buscaOutro)?' ('+d.buscaOutro+')':''),v(d.criterio)&&'Critério: '+d.criterio,v(d.modelo)&&'Modelo: '+d.modelo+(v(d.modeloOutro)?' ('+d.modeloOutro+')':''),v(d.foco)&&'Foco: '+d.foco,...(pz=>[v(pz.aquisicao)&&'Assinatura: '+pz.aquisicao,v(pz.inicio)&&'Início da operação: '+pz.inicio,v(pz.contrato)&&'Prazo do contrato: '+pz.contrato+' anos',v(pz.anos)&&'Horizonte do modelo: '+pz.anos+' anos',v(pz.investimento)&&'Preço de aquisição: '+pz.investimento])(d.prazo||{})]);
  sec('Venue e eventos',1,[v(d.referencia)&&'Referência: '+d.referencia+(v(d.referenciaOutro)?' ('+d.referenciaOutro+')':''),v(d.capacidade)&&'Capacidade: '+d.capacidade,...EVT.filter(e=>(d.eventos||[]).includes(e[1])).map(([k,n])=>evtTxt(k,n))]);
  sec('Receitas',2,REC.filter(r=>(d.receitas||[]).includes(r.n)).map(r=>{const p='rec.'+r.k,o=g(p)||{},sh=(v(o.share30e)||v(o.shareParceiro))?` · share 30e ${v(o.share30e)?o.share30e+'%':'–'} / parceiro ${v(o.shareParceiro)?o.shareParceiro+'%':'–'}`:'';
+  if(r.k==='loc'){const tr=q=>{const t=g(q)||{};return (v(t.aaa)||v(t.aa)||v(t.a))?`AAA ${t.aaa||'–'} / AA ${t.aa||'–'} / A ${t.a||'–'}`:null},ps=LOCT.filter(([k,n])=>(o.tipos||[]).includes(n)).map(([k,n])=>{const q=p+'.'+k,x=o[k]||{},s2=(v(x.share30e)||v(x.shareParceiro))?` · share 30e ${x.share30e||'–'}% / parceiro ${x.shareParceiro||'–'}%`:'';let c='';
+   if(k==='prop')c='preço por data (R$ mil) '+(tr(q+'.preco')||'–');
+   if(k==='terc')c='por ano (M/B/W) '+qtdTxt(q)+(tr(q+'.mix')?' · porte (%) '+tr(q+'.mix'):'')+' · preço por data (R$ mil) '+(tr(q+'.preco')||'–');
+   if(k==='corp'||k==='esp')c='preço por data R$ '+(x.preco||'–')+' mil';
+   if(k==='avul')c='diária R$ '+(x.diaria||'–')+' mil · datas por ano (M/B/W) '+qtdTxt(q);
+   return n+': '+c+s2});return 'Locação do espaço: '+(ps.join('; ')||'sem tipos marcados')+(v(o.pontos)?' · '+o.pontos:'')}
   if(r.k==='hosp'){const ps=HOSP.map(([k,n])=>{const q=(o.prod||{})[k]||{};return (v(q.unid)||v(q.lug)||v(q.preco))?`${k==='outro'?(q.nome||'Outro'):n} ${q.unid||'–'} un. × ${q.lug||'–'} lug. × R$ ${q.preco||'–'}`:null}).filter(Boolean);return 'Hospitalidade: '+(ps.join('; ')||'sem produtos')+sh+(v(o.pontos)?' · '+o.pontos:'')}
-  return r.n+': '+(r.x&&v(o[r.x[0]])?r.x[1]+' '+o[r.x[0]]+' · ':'')+r.m+(r.rampa?' (M/B/W): '+qtdTxt(p):' '+(m(p)||'–'))+sh+(v(o.pontos)?' · '+o.pontos:'')}));
+  return r.n+': '+(r.x&&v(o[r.x[0]])?r.x[1]+' '+o[r.x[0]]+' · ':'')+r.m+' '+(m(p)||'–')+sh+(v(o.pontos)?' · '+o.pontos:'')}));
  sec('Custos',3,[...COST.map(c=>{const o=g('custo.'+c.k)||{},it=(o.itens||[]).map(i=>i==='Outros'?`outros${o.v&&o.v.outros_txt?' ('+o.v.outros_txt+')':''} ${(o.v||{}).outros||'–'}`:`${i.toLowerCase()} ${(o.v||{})[slug(i)]||'–'}`);return (v(o.total)||it.length||v(o.pessoas))?`${c.n} (${c.u}): ${o.total||'–'}${c.k==='sga'&&v(o.pessoas)?' · '+o.pessoas+' pessoas':''}${it.length?' · '+it.join(', '):''}`:null}),v(g('custo.outros'))&&'Outros custos: '+g('custo.outros')]);
  const pr=d.prazo||{};sec('Obra',4,[v(pr.preop)&&'Pré-operacional: '+pr.preop+(pr.preop==='Sim'?` · ${pr.preopMeses||'–'} meses · R$ ${pr.preopCusto||'–'} mil/mês`:''),v(pr.obra)&&'Obra/CAPEX: '+pr.obra+(pr.obra==='Sim'?` · R$ ${pr.capex||'–'} MM · obra ${pr.obraInicio||'–'} a ${pr.obraFim||'–'}${v(pr.capexQuem)?' · '+pr.capexQuem:''}`:''),v(pr.obs)&&'Obs.: '+pr.obs]);
  const e=d.estr||{},yn=(k,n)=>v(e[k])&&n+': '+e[k]+(e[k]==='Sim'&&v(e[k+'Txt'])?' · '+e[k+'Txt']:'');sec('Estrutura e contraparte',5,[yn('divida','Dívida'),yn('repasse','Repasse'),yn('outorga','Outorga'),yn('minimo','Mínimo garantido'),v(e.contraparte)&&'Contraparte: '+e.contraparte,v(e.sinalizado)&&'Sinalizado: '+e.sinalizado]);
@@ -200,6 +216,7 @@ function sRev(){return `<h2>Revisar e enviar</h2><p class="sub">${RECEPTOR?'Conf
 const RENDER=[sDeal,sVenue,sRec,sCost,sPrazo,sEstr,sEnt,sRev];
 function valida(i){errs={};const bad=(k,m)=>errs[k]=m;
  if(i===1&&has('eventos','Shows e música')){const x=get('evt.shows.mix')||{};const vs=['aaa','aa','a'].map(k=>String(x[k]??'').trim()).filter(Boolean);if(vs.length&&Math.abs(vs.reduce((s,v)=>s+(num(v)||0),0)-100)>0.5)bad('mix','O porte dos shows precisa somar 100%.')}
+ if(i===2&&has('rec.loc.tipos',LOCT[1][1])){const x=get('rec.loc.terc.mix')||{};const vs=['aaa','aa','a'].map(k=>String(x[k]??'').trim()).filter(Boolean);if(vs.length&&Math.abs(vs.reduce((s,v)=>s+(num(v)||0),0)-100)>0.5)bad('mixTerc','O porte dos shows de terceiros precisa somar 100%.')}
  if(i===0){if(!String(get('deal')||'').trim())bad('deal','Escreva o nome do deal.');if(!get('categoria'))bad('categoria','Escolha Venue ou M&A.');if(!arr('busca').length)bad('busca','Marque ao menos uma opção.');if(!get('criterio'))bad('criterio','Escolha um critério.');if(!get('modelo'))bad('modelo','Escolha o modelo de negócio.')}
  if(i===5&&!get('estr.divida'))bad('divida','Responda Sim, Não ou A definir.');
  if(i===6){if(!arr('entrega').length)bad('entrega','Marque ao menos uma entrega.');if(!String(get('nome')||'').trim())bad('quem','Escreva seu nome.')}
